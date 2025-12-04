@@ -1,0 +1,35 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="layui-row">
+  <div class="layui-col-md6">
+    <div class="layui-card">
+      <div class="layui-card-header">系统设置</div>
+      <div class="layui-card-body">
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="layui-alert">{{ messages[0] }}</div>
+          {% endif %}
+        {% endwith %}
+        <form class="layui-form" method="post" enctype="multipart/form-data">
+          <div class="layui-form-item">
+            <label class="layui-form-label">应用名称</label>
+            <div class="layui-input-block">
+              <input type="text" name="app_name" value="{{ setting.app_name }}" class="layui-input" />
+            </div>
+          </div>
+          <div class="layui-form-item">
+            <label class="layui-form-label">LOGO</label>
+            <div class="layui-input-block">
+              <img src="{{ setting.logo_path if setting.logo_path else '/static/logo.svg' }}" alt="logo" style="height:32px;margin-bottom:8px;display:block;" />
+              <input type="file" name="logo" accept="image/*" class="layui-input" />
+            </div>
+          </div>
+          <div class="layui-form-item">
+            <button class="layui-btn" lay-submit>保存</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

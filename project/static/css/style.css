@@ -1,0 +1,22 @@
+/* Global app styles (placeholder) */
+/* This file prevents 404 on /static/css/style.css and holds basic tweaks. */
+
+html, body {
+  height: 100%;
+}
+
+/* Table content readability in news list */
+.layui-table td, .layui-table th {
+  vertical-align: top;
+}
+
+.layui-table img {
+  max-width: 120px;
+  height: auto;
+  display: block;
+}
+
+/* Small spacing for page content */
+.page-section {
+  margin-bottom: 16px;
+}

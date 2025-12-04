@@ -1,0 +1,59 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="layui-row layui-col-space16">
+  <div class="layui-col-md6">
+    <div class="layui-card">
+      <div class="layui-card-header">生成报告</div>
+      <div class="layui-card-body">
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="layui-alert">{{ messages[0] }}</div>
+          {% endif %}
+        {% endwith %}
+        <form class="layui-form" method="post">
+          <div class="layui-form-item">
+            <label class="layui-form-label">标题</label>
+            <div class="layui-input-block">
+              <input type="text" name="title" required lay-verify="required" placeholder="请输入报告标题" class="layui-input" />
+            </div>
+          </div>
+          <div class="layui-form-item">
+            <label class="layui-form-label">内容</label>
+            <div class="layui-input-block">
+              <textarea name="content" required lay-verify="required" placeholder="请输入报告内容" class="layui-textarea" rows="8"></textarea>
+            </div>
+          </div>
+          <div class="layui-form-item">
+            <button class="layui-btn" lay-submit>生成</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="layui-col-md6">
+    <div class="layui-card">
+      <div class="layui-card-header">报告列表</div>
+      <div class="layui-card-body">
+        <table class="layui-table">
+          <thead>
+            <tr>
+              <th>标题</th>
+              <th>创建时间</th>
+              <th>作者</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in reports %}
+            <tr>
+              <td>{{ r.title }}</td>
+              <td>{{ r.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+              <td>{{ r.author.username if r.author else '-' }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

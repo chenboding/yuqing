@@ -1,0 +1,60 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="layui-row layui-col-space16">
+  <div class="layui-col-md12">
+    <div class="layui-card">
+      <div class="layui-card-header">舆情采集</div>
+      <div class="layui-card-body">
+        <form class="layui-form" method="get" action="{{ url_for('main.news') }}">
+          <div class="layui-form-item">
+            <label class="layui-form-label">关键字</label>
+            <div class="layui-input-inline" style="width:280px;">
+              <input type="text" name="q" value="{{ keyword }}" placeholder="请输入关键字，例如：宜宾" class="layui-input" />
+            </div>
+            <div class="layui-input-inline">
+              <button class="layui-btn" lay-submit>采集</button>
+              {% if keyword %}
+              <a class="layui-btn layui-btn-primary" href="{{ url_for('main.api_news', q=keyword) }}" target="_blank">查看JSON</a>
+              {% endif %}
+            </div>
+          </div>
+        </form>
+
+        {% if results and results|length > 0 %}
+        <table class="layui-table">
+          <thead>
+            <tr>
+              <th>标题</th>
+              <th>概要</th>
+              <th>封面</th>
+              <th>来源</th>
+              <th>原始URL</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in results %}
+            <tr>
+              <td style="width:22%;">{{ item['标题'] }}</td>
+              <td style="width:40%;">{{ item['概要'] }}</td>
+              <td style="width:10%;">
+                {% if item['封面'] %}
+                  <img src="{{ item['封面'] }}" alt="cover" style="height:48px;" />
+                {% else %}
+                  -
+                {% endif %}
+              </td>
+              <td style="width:10%;">{{ item['来源'] or '-' }}</td>
+              <td style="width:18%;"><a href="{{ item['原始URL'] }}" target="_blank">打开</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+          <div class="layui-text">请输入关键字并点击采集。</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
